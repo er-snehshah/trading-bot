@@ -1613,3 +1613,22 @@ Until then every routine short-circuits at the env check and no trading can occu
 **Action required (operator) — 19th occurrence:** allowlist `paper-api.alpaca.markets`, `data.alpaca.markets`, `api.perplexity.ai`, `api.clickup.com` in environment network policy (claude.ai/code env settings → network access: custom/full). Flagged via push notification.
 
 **Decision: HOLD (forced).**
+
+
+---
+
+## 2026-12-19 — Pre-market Research (ABORTED — Saturday, market closed, 20th occurrence, unresolved since 09-03)
+
+**Status: HALTED after env pre-check — same wrapper API hosts blocked at network layer. Now 107 calendar days / 20 logged pre-market attempts unresolved.**
+
+- Note: Saturday — no session today. Routine fired on weekend schedule; next tradable session Mon 2026-12-21.
+- Env pre-check: all six required vars set. Not a missing-key halt.
+- `alpaca.sh account` / `positions` / `orders` → all `curl: (22) 403`. Agent-proxy: `connect_rejected` on `paper-api.alpaca.markets:443`, live 11:07 UTC.
+- `perplexity.sh "VIX level today"` → `curl: (22) 403` (`api.perplexity.ai`, connect_rejected). Not exit-3; WebSearch fallback not used — no broker state = no tradable decision.
+- `clickup.sh` not run; host previously 403. Escalation channel unreachable.
+- No 12-17 / 12-18 entries in repo — those runs either didn't fire or didn't push.
+- Net: **no account/position/order state, no research, no ClickUp alert. No order placed or evaluated.** Last confirmed broker state: 2026-06-11 EOD (100% cash, 0 positions) — unconfirmed ~6 months.
+
+**Action required (operator) — 20th occurrence:** allowlist `paper-api.alpaca.markets`, `data.alpaca.markets`, `api.perplexity.ai`, `api.clickup.com` in environment network policy (claude.ai/code env settings → network access: custom/full). Also consider removing Sat/Sun from routine schedule. Flagged via push notification.
+
+**Decision: HOLD (forced; market closed).**
